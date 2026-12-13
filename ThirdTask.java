@@ -1,13 +1,21 @@
-#include <iostream>
-using namespace std;
+import java.util.Scanner;
 
 class IntervalMerger {
-private:
-    int* starts;
-    int* ends;
-    int n;
+    private int[] starts;
+    private int[] ends;
+    private int n;
 
-    void quickSort(int left, int right) {
+    public IntervalMerger(int[] s, int[] e) {
+        n = s.length;
+        starts = new int[n];
+        ends = new int[n];
+        for (int i = 0; i < n; i++) {
+            starts[i] = s[i];
+            ends[i] = e[i];
+        }
+    }
+
+    private void quickSort(int left, int right) {
         if (left >= right) return;
 
         int pivotL = starts[left + (right - left) / 2];
@@ -30,32 +38,16 @@ private:
         quickSort(i, right);
     }
 
-public:
-    IntervalMerger(int* s, int* e, int size) {
-        n = size;
-        starts = new int[n];
-        ends = new int[n];
-        for (int i = 0; i < n; i++) {
-            starts[i] = s[i];
-            ends[i] = e[i];
-        }
-    }
-
-    ~IntervalMerger() {
-        delete[] starts;
-        delete[] ends;
-    }
-
-    void merge() {
+    public void merge() {
         if (n == 0) {
-            cout << 0 << '\n';
+            System.out.println(0);
             return;
         }
 
         quickSort(0, n - 1);
 
-        int* resL = new int[n];
-        int* resR = new int[n];
+        int[] resL = new int[n];
+        int[] resR = new int[n];
         int count = 0;
 
         resL[0] = starts[0];
@@ -74,30 +66,28 @@ public:
             }
         }
 
-        cout << count << '\n';
+        System.out.println(count);
         for (int i = 0; i < count; i++) {
-            cout << resL[i] << ' ' << resR[i] << '\n';
+            System.out.println(resL[i] + " " + resR[i]);
+        }
+    }
+}
+
+public class ThirdTask {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+
+        int[] starts = new int[n];
+        int[] ends = new int[n];
+        for (int i = 0; i < n; i++) {
+            starts[i] = sc.nextInt();
+            ends[i] = sc.nextInt();
         }
 
-        delete[] resL;
-        delete[] resR;
+        IntervalMerger merger = new IntervalMerger(starts, ends);
+        merger.merge();
+
+        sc.close();
     }
-};
-
-int main() {
-    int n;
-    cin >> n;
-
-    int* starts = new int[n];
-    int* ends = new int[n];
-    for (int i = 0; i < n; i++) {
-        cin >> starts[i] >> ends[i];
-    }
-
-    IntervalMerger merger(starts, ends, n);
-    merger.merge();
-
-    delete[] starts;
-    delete[] ends;
-    return 0;
 }
