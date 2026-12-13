@@ -1,12 +1,18 @@
-#include <iostream>
-using namespace std;
+import java.util.Scanner;
 
 class QuickSelector {
-private:
-    int* arr;
-    int n;
+    private int[] arr;
+    private int n;
 
-    int quickSelect(int left, int right, int k) {
+    public QuickSelector(int[] data) {
+        n = data.length;
+        arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = data[i];
+        }
+    }
+
+    private int quickSelect(int left, int right, int k) {
         while (true) {
             if (left == right) return arr[left];
 
@@ -36,32 +42,25 @@ private:
         }
     }
 
-public:
-    QuickSelector(int* data, int size) {
-        n = size;
-        arr = new int[n];
-        for (int i = 0; i < n; i++) arr[i] = data[i];
-    }
-
-    ~QuickSelector() {
-        delete[] arr;
-    }
-
-    int select(int k) {
+    public int select(int k) {
         return quickSelect(0, n - 1, k - 1);
     }
-};
+}
 
-int main() {
-    int n, k;
-    cin >> n >> k;
+public class SecondTask {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int k = sc.nextInt();
 
-    int* data = new int[n];
-    for (int i = 0; i < n; i++) cin >> data[i];
+        int[] data = new int[n];
+        for (int i = 0; i < n; i++) {
+            data[i] = sc.nextInt();
+        }
 
-    QuickSelector selector(data, n);
-    cout << selector.select(k) << '\n';
+        QuickSelector selector = new QuickSelector(data);
+        System.out.println(selector.select(k));
 
-    delete[] data;
-    return 0;
+        sc.close();
+    }
 }
