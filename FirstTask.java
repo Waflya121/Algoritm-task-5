@@ -1,12 +1,18 @@
-#include <iostream>
-using namespace std;
+import java.util.Scanner;
 
 class QuickSorter {
-private:
-    int* arr;
-    int n;
+    private int[] arr;
+    private int n;
 
-    void quickSort(int left, int right) {
+    public QuickSorter(int[] data) {
+        n = data.length;
+        arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = data[i];
+        }
+    }
+
+    private void quickSort(int left, int right) {
         if (left >= right) return;
 
         int pivot = arr[left + (right - left) / 2];
@@ -29,41 +35,33 @@ private:
         quickSort(i, right);
     }
 
-public:
-    QuickSorter(int* data, int size) {
-        n = size;
-        arr = new int[n];
-        for (int i = 0; i < n; i++) arr[i] = data[i];
-    }
-
-    ~QuickSorter() {
-        delete[] arr;
-    }
-
-    void sort() {
+    public void sort() {
         if (n > 0) quickSort(0, n - 1);
     }
 
-    void print() {
+    public void print() {
         for (int i = 0; i < n; i++) {
-            if (i > 0) cout << ' ';
-            cout << arr[i];
+            if (i > 0) System.out.print(' ');
+            System.out.print(arr[i]);
         }
-        cout << '\n';
+        System.out.println();
     }
-};
+}
 
-int main() {
-    int n;
-    cin >> n;
+public class FourthTask {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
 
-    int* data = new int[n];
-    for (int i = 0; i < n; i++) cin >> data[i];
+        int[] data = new int[n];
+        for (int i = 0; i < n; i++) {
+            data[i] = sc.nextInt();
+        }
 
-    QuickSorter sorter(data, n);
-    sorter.sort();
-    sorter.print();
-
-    delete[] data;
-    return 0;
+        QuickSorter sorter = new QuickSorter(data);
+        sorter.sort();
+        sorter.print();
+        
+        sc.close();
+    }
 }
